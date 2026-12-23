@@ -1,7 +1,25 @@
 workflows:
-  rilis-ios:
+  ios-unsigned-test:
+    name: iOS Unsigned Build Check
+    max_build_duration: 60
     instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
     scripts:
-      - flutter build ipa --release
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Install CocoaPods dependencies
+        script: |
+          find . -name "Podfile" -execdir pod install \;
+      - name: Flutter build iOS (Unsigned)
+        script: |
+          flutter build ios --release --no-codesign
+      - name: Package Runner.app into Zip
+        script: |
+          cd build/ios/iphoneos
+          zip -r Runner.app.zip Runner.app
     artifacts:
-      - build/ios/ipa/*.ipa
+      - build/ios/iphoneos/Runner.app.zip
