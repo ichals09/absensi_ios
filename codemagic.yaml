@@ -1,0 +1,7 @@
+workflows:
+  rilis-ios:
+    instance_type: mac_mini_m2
+    scripts:
+      - flutter build ipa --release
+    artifacts:
+      - build/ios/ipa/*.ipa
